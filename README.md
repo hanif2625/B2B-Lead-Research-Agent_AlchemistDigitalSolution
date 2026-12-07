@@ -1,11 +1,11 @@
-# Autonomous B2B Lead Research, ICP Qualification & Personalized Outreach Agent
+﻿# Autonomous B2B Lead Research, ICP Qualification & Personalized Outreach Agent
 
 Enter a company URL. A Gemini 2.5 Flash agent researches the company with live web tools, scores it against your
 Ideal Customer Profile (ICP), drafts personalized outreach, and holds every message in an **approval queue** until a
 human approves it. Backend: FastAPI + Supabase. Frontend: Next.js + TypeScript + Tailwind ("Agent Studio").
 
 > **Verification status:** see [Verification & known limitations](#verification--known-limitations). Nothing in this
-> repo has been exercised against live Gemini, Supabase or the open web yet — do the checklist there first.
+> repo has been exercised against live Gemini, Supabase or the open web yet â€” do the checklist there first.
 
 ## Architecture
 
@@ -53,7 +53,7 @@ sequenceDiagram
 - Structured outputs are separate JSON-mode calls validated by Pydantic (tools + JSON mode are not combined).
 - The overall ICP score is computed **in code** from weighted criterion scores, not by the LLM.
 - Outreach is only drafted for qualified leads (`MIN_ICP_SCORE_FOR_OUTREACH`), and nothing is ever sent: messages are
-  drafts that move `pending_approval → approved | rejected`; any edit returns a message to `pending_approval`.
+  drafts that move `pending_approval â†’ approved | rejected`; any edit returns a message to `pending_approval`.
 - The scraper refuses private/loopback addresses (SSRF guard) and re-checks every redirect hop.
 - The browser never sees the backend key: Next.js proxies `/api/proxy/*` and adds `X-API-Key` server-side.
 
@@ -72,7 +72,7 @@ frontend/                Next.js 14 + TypeScript + Tailwind dashboard
   app/ (page, layout, api/proxy)  components/  lib/  tests/
 supabase/schema.sql      Full schema (fresh installs) + migration_002_approval.sql (upgrade from Phase 1)
 docs/samples/            Illustrative JSON samples (fictional company)
-scripts/                 analyze.py (CLI) · check_contract.py (frontend<->backend contract check)
+scripts/                 analyze.py (CLI) Â· check_contract.py (frontend<->backend contract check)
 tests/                   Backend tests
 render.yaml              Render blueprint (backend)      frontend/vercel.json   Vercel config (frontend)
 PROGRESS.md              Phase tracker
@@ -113,11 +113,11 @@ npm run dev                       # http://localhost:3000
 
 ## Using Agent Studio
 
-1. **Studio** → enter a company URL (name optional) → choose an ICP (server default, a saved one, or custom) → *Run research agent*.
+1. **Studio** â†’ enter a company URL (name optional) â†’ choose an ICP (server default, a saved one, or custom) â†’ *Run research agent*.
 2. Watch the **research timeline** (stages, each tool call with duration, result previews) update live.
 3. Review the **ICP score**, per-criterion breakdown, company intelligence, news/signals, contacts and sources.
 4. Edit **Email / Follow-up / LinkedIn** drafts, *Regenerate with instruction*, then **Approve** or **Reject**.
-5. **CSV batch**: upload a CSV with `company_name,website` (max 5 rows) — jobs run with limited concurrency.
+5. **CSV batch**: upload a CSV with `company_name,website` (max 5 rows) â€” jobs run with limited concurrency.
 6. **Approval queue** lists every draft by status. **Export** buttons produce CSV/JSON (all, or approved-only).
 
 ## API
@@ -125,16 +125,16 @@ npm run dev                       # http://localhost:3000
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/health` | Config status |
-| POST | `/api/v1/jobs` | Start analysis → `{job_id}` (202) |
+| POST | `/api/v1/jobs` | Start analysis â†’ `{job_id}` (202) |
 | POST | `/api/v1/jobs/batch` | Start up to `MAX_BATCH_SIZE` analyses |
 | GET | `/api/v1/jobs/{job_id}` | Live events + final result |
 | POST | `/api/v1/outreach/regenerate` | Rewrite one message (stateless) |
 | PATCH | `/api/v1/outreach/{id}` | Edit text (resets to pending) |
-| POST | `/api/v1/outreach/{id}/approve` · `/reject` | Approval workflow |
+| POST | `/api/v1/outreach/{id}/approve` Â· `/reject` | Approval workflow |
 | GET | `/api/v1/export?format=csv\|json&approval_status=` | Export persisted leads |
-| POST/GET | `/api/v1/icps` · `/api/v1/icps/{id}` | Manage ICPs |
-| POST | `/api/v1/leads/analyze` · `/analyze/async` | Phase 2 synchronous / queued runs (kept) |
-| GET | `/api/v1/leads` · `/leads/{id}` · `/runs/{id}` | Browse persisted data |
+| POST/GET | `/api/v1/icps` Â· `/api/v1/icps/{id}` | Manage ICPs |
+| POST | `/api/v1/leads/analyze` Â· `/analyze/async` | Phase 2 synchronous / queued runs (kept) |
+| GET | `/api/v1/leads` Â· `/leads/{id}` Â· `/runs/{id}` | Browse persisted data |
 
 Auth: set `API_KEY` on the backend; clients send `X-API-Key`. Empty = open (local dev only).
 
@@ -157,11 +157,11 @@ live research. Shortened excerpt of an outreach message (always created as `pend
 
 ## Deployment
 
-**Backend → Render** (`render.yaml`): New → Blueprint → select the repo. Set secrets in the dashboard:
+**Backend â†’ Render** (`render.yaml`): New â†’ Blueprint â†’ select the repo. Set secrets in the dashboard:
 `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `API_KEY`, `CORS_ORIGINS`, optional `TAVILY_API_KEY`,
 `SENDER_*`. Health check is `/health`. Keep **one instance / one worker**.
 
-**Frontend → Vercel**: Import the repo, set **Root Directory = `frontend`**, framework Next.js, and add env vars
+**Frontend â†’ Vercel**: Import the repo, set **Root Directory = `frontend`**, framework Next.js, and add env vars
 `BACKEND_URL=https://<your-render-service>.onrender.com` and `BACKEND_API_KEY=<same as API_KEY>`.
 Redeploy after changing env vars. The proxy route sets `maxDuration = 60`; analyses run as background jobs polled by
 the browser, so long runs don't hold a single request open.
@@ -175,17 +175,21 @@ cd frontend && npm test && npm run typecheck
 ```
 
 ## Verification & known limitations
-
-Exactly what has and has not been verified is tracked in [`PROGRESS.md`](PROGRESS.md#verification-log). Summary:
-- Verified in the build environment: Python compiles; pure-Python tests; the contract checker (and that it catches a
-  deliberate break); 7 frontend unit tests (CSV parsing, exports, timeline); TypeScript type-check against **stubbed**
-  React/Next types.
-- **Not verified** (no network / packages in the build environment): any call to Gemini, Supabase, Tavily/DuckDuckGo
-  or real websites; the FastAPI test-suite (written, never executed); `npm install`, `next build`, the UI in a browser;
-  Vercel/Render deployment.
+Latest verification performed on the local Windows development environment:
+- Backend: Python compilation passed; `python -m pytest -q` — **30 tests passed**.
+- Frontend: **7 unit tests passed**.
+- TypeScript type-check: passed.
+- Next.js production build: passed.
+- Contract checker: passed, including its deliberate-break detection test.
+- Browser UI: manually checked; responsive layout and main Agent Studio workflow reviewed.
+- Supabase: project connected; lead, ICP, score, outreach and research-run records verified.
+- CSV, JSON, Approved CSV and Approved JSON exports manually tested.
+- GitHub repository published successfully.
+- Render/Vercel deployment: **not completed**. Render requires card verification, and no payment card was available.
+- Gemini: live requests were attempted, but some failed with `503 UNAVAILABLE` due to service availability. Live AI research is therefore not consistently verified.
+### Known limitations
 - In-memory jobs are lost on restart and are not shared between workers/instances (results are safe in Supabase once saved).
 - Without Supabase, approvals/edits exist only in the browser's localStorage.
-- The dashboard itself has **no user login**: anyone who can open the Vercel URL can spend your Gemini quota. Enable Vercel
-  Deployment Protection / a password, or add auth, before sharing the link.
-- Scraping respects no `robots.txt` yet; review site terms and email-compliance rules (CAN-SPAM/GDPR) before sending anything.
+- The dashboard itself has **no user login**: anyone who can open the Vercel URL can spend your Gemini quota. Enable Vercel Deployment Protection / a password, or add auth, before sharing the link.
+- Scraping does not yet respect `robots.txt`; review site terms and email-compliance rules (CAN-SPAM/GDPR) before sending anything.
 - Contact names come only from public pages found by search; verify before use. The agent never sends messages.
