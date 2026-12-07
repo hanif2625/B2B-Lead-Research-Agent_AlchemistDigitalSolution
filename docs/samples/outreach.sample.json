@@ -1,0 +1,36 @@
+{
+  "_note": "ILLUSTRATIVE SAMPLE ONLY. Fictional sender and company. Real output is generated per lead and always starts as pending_approval.",
+  "target_role": "VP of Sales",
+  "target_contact_name": "Jane Placeholder",
+  "primary_email": {
+    "id": null,
+    "status": "pending_approval",
+    "rejection_reason": null,
+    "channel": "email",
+    "subject": "Ramping ExampleCo's new SDR team",
+    "body": "Hi Jane,\n\nCongrats on the Series C. With six SDR roles open, ramp time probably matters more than headcount right now.\n\nWe help sales teams cut manual account research so new reps hit full activity in weeks, not months.\n\nOpen to a 15-minute call next week?\n\nAlex Sender, Acme Outbound",
+    "call_to_action": "15-minute call next week",
+    "personalization_hooks": ["Series C announcement", "Hiring 6 SDRs"]
+  },
+  "linkedin_message": {
+    "id": null,
+    "status": "pending_approval",
+    "rejection_reason": null,
+    "channel": "linkedin_dm",
+    "subject": null,
+    "body": "Hi Jane, saw the Series C and the SDR hiring push. We help new reps skip hours of account research. Worth a quick chat?",
+    "call_to_action": "Quick chat",
+    "personalization_hooks": ["Series C", "SDR hiring"]
+  },
+  "follow_up_email": {
+    "id": null,
+    "status": "pending_approval",
+    "rejection_reason": null,
+    "channel": "follow_up_email",
+    "subject": "Re: Ramping ExampleCo's new SDR team",
+    "body": "Hi Jane, one more thought: teams scaling SDRs after a raise often find research time is the first bottleneck. Happy to share a short teardown of how others handled it. Want it?",
+    "call_to_action": "Share a short teardown",
+    "personalization_hooks": ["Post-funding scaling"]
+  },
+  "personalization_notes": "Verify the SDR hiring count on the careers page before sending."
+}

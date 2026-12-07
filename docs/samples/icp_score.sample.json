@@ -1,0 +1,18 @@
+{
+  "_note": "ILLUSTRATIVE SAMPLE ONLY. Weighted with the default ICP weights, overall_score is recomputed by code: 80.0 = hot.",
+  "overall_score": 80.0,
+  "tier": "hot",
+  "qualified": true,
+  "criterion_scores": [
+    {"criterion": "industry_fit", "score": 9, "rationale": "B2B SaaS, a core target industry.", "evidence": ["Industry: SaaS"]},
+    {"criterion": "company_size_fit", "score": 8, "rationale": "200-500 employees sits inside the 50-1000 range.", "evidence": ["employee_count_estimate: 200-500"]},
+    {"criterion": "geography_fit", "score": 10, "rationale": "Headquartered in the United States.", "evidence": ["HQ: Austin, Texas"]},
+    {"criterion": "technology_fit", "score": 7, "rationale": "Uses Salesforce and HubSpot.", "evidence": ["technologies: Salesforce, HubSpot"]},
+    {"criterion": "pain_point_fit", "score": 8, "rationale": "Scaling a young SDR team matches the outbound pain point.", "evidence": ["Hiring 6 outbound SDRs"]},
+    {"criterion": "buying_signals", "score": 6, "rationale": "Recent funding and sales hiring, no direct buying intent seen.", "evidence": ["Series C", "VP of Sales opening"]}
+  ],
+  "disqualifiers_triggered": [],
+  "summary": "Strong fit: mid-market SaaS in the US that just raised and is scaling outbound.",
+  "recommended_persona": "VP of Sales",
+  "recommended_angle": "Help the new SDR team ramp faster with automated account research."
+}

@@ -1,0 +1,41 @@
+{
+  "_note": "ILLUSTRATIVE SAMPLE ONLY. Fictional company (example.com). Shows the CompanyResearch shape; it is NOT output produced by the agent.",
+  "company_name": "ExampleCo",
+  "website": "https://example.com",
+  "description": "ExampleCo sells workflow automation software to mid-market finance teams.",
+  "industry": "SaaS",
+  "sub_industry": "Finance automation",
+  "headquarters": "Austin, Texas, United States",
+  "founded_year": 2017,
+  "employee_count_estimate": "200-500",
+  "funding_stage": "Series C",
+  "total_funding": "$85M",
+  "business_model": "Subscription (per-seat + usage)",
+  "target_customers": "Finance and RevOps teams at mid-market companies",
+  "products_services": ["Invoice automation", "Spend analytics"],
+  "technologies": ["Salesforce", "HubSpot", "Segment"],
+  "recent_news": [
+    {
+      "title": "ExampleCo announces Series C round",
+      "url": "https://example.com/news/series-c",
+      "summary": "Fictional funding announcement used for documentation.",
+      "date": "2026-09-14",
+      "signal_type": "funding"
+    }
+  ],
+  "hiring_signals": ["Hiring 6 outbound SDRs", "Open VP of Sales role"],
+  "buying_signals": ["Recent funding", "Expanding sales team"],
+  "likely_pain_points": ["Scaling outbound with a young SDR team", "Manual account research"],
+  "key_contacts": [
+    {
+      "name": "Jane Placeholder",
+      "title": "VP of Sales",
+      "linkedin_url": null,
+      "source_url": "https://example.com/about",
+      "relevance": "Owns outbound pipeline targets"
+    }
+  ],
+  "sources": ["https://example.com", "https://example.com/about", "https://example.com/news/series-c"],
+  "research_confidence": 0.78,
+  "research_gaps": ["Exact headcount not confirmed", "No direct LinkedIn profile found"]
+}

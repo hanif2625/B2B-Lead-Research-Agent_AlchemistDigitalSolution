@@ -1,0 +1,37 @@
+# Render Blueprint for the FastAPI backend (repo root). The Next.js frontend deploys to Vercel (frontend/).
+services:
+  - type: web
+    name: b2b-lead-agent-api
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    # IMPORTANT: keep a single worker/instance. Live job progress is held in memory (see README > Limitations).
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: APP_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: API_KEY            # shared secret; set the same value as BACKEND_API_KEY on Vercel
+        sync: false
+      - key: CORS_ORIGINS       # your Vercel URL, e.g. https://agent-studio.vercel.app
+        sync: false
+      - key: SENDER_NAME
+        sync: false
+      - key: SENDER_COMPANY
+        sync: false
+      - key: SENDER_VALUE_PROPOSITION
+        sync: false

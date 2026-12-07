@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { background: #07070b; }
+body {
+  color: #e7e7f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(124, 92, 255, 0.14), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(34, 211, 238, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #232336; border-radius: 8px; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-white/10 bg-ink-800/80 backdrop-blur-sm; }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-zinc-400; }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900 px-3 py-2 text-sm text-zinc-100
+           placeholder:text-zinc-600 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-accent text-white shadow-glow hover:bg-accent-soft hover:text-ink-950; }
+  .btn-ghost { @apply btn border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/10; }
+  .btn-good { @apply btn border border-emerald-400/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25; }
+  .btn-bad { @apply btn border border-rose-400/30 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25; }
+  .chip { @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-zinc-300; }
+}
+/* Mobile responsive fixes */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  main {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  header {
+    align-items: flex-start !important;
+  }
+
+  header > div:last-child {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    align-items: flex-start !important;
+  }
+
+  nav > * {
+    max-width: 100%;
+  }
+
+  .card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    max-width: 100%;
+  }
+
+  section,
+  aside,
+  form,
+  main > div {
+    min-width: 0;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
